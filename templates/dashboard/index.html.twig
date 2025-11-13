@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello DashboardController!{% endblock %}
+
+{% block body %}
+
+<div class="container">
+    <p>Dashboard</p>
+    {% if is_granted('ROLE_USER')%}
+    <span> WELCOME ,<b> USER </b></span>
+    <span>YOU CAN ONLY ACCESS THIS PAGE</span>
+    {% endif %}
+
+        {% if is_granted('ROLE_ADMIN')%}
+    <span> WELCOME ,<b> ADMIN </b></span>
+    <span>YOU CAN ONLY ACCESS THIS PAGE</span>
+    {% endif %}
+
+</div>
+{% endblock %}

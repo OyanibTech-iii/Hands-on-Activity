@@ -1,3 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Momo+Trust+Display&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
 body {
-    background-color: skyblue;
+    color: white;
+    background-color: rgb(10, 65, 136);
+    font-family: Poppins, sans-serif;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+p {
+    font-family: 'Momo Trust Display', sans-serif;
+    font-size: 2rem;
 }

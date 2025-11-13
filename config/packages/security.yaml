@@ -4,26 +4,34 @@ security:
         Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
     # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
     providers:
-        users_in_memory: { memory: null }
+        in_memory:
+            memory:
+                users:
+                    user:
+                        password: '$2y$13$k0NMFJpWmmuult8sCM4TtOzozvPg83XWbMRA5XZ707HW0ey7nik9m'
+                        roles: [ 'ROLE_USER' ]
+                    admin:
+                        password: '$2y$13$k0NMFJpWmmuult8sCM4TtOzozvPg83XWbMRA5XZ707HW0ey7nik9m'
+                        roles: [ 'ROLE_ADMIN' ]
     firewalls:
         dev:
             pattern: ^/(_(profiler|wdt)|css|images|js)/
             security: false
         main:
             lazy: true
-            provider: users_in_memory
-
+            http_basic: ~
+            provider: in_memory
             # activate different ways to authenticate
             # https://symfony.com/doc/current/security.html#the-firewall
 
             # https://symfony.com/doc/current/security/impersonating_user.html
             # switch_user: true
 
-    # Easy way to control access for large sections of your site
-    # Note: Only the *first* access control that matches will be used
+            # Easy way to control access for large sections of your site
+            # Note: Only the *first* access control that matches will be used
     access_control:
-        # - { path: ^/admin, roles: ROLE_ADMIN }
-        # - { path: ^/profile, roles: ROLE_USER }
+      # - { path: ^/admin, roles: ROLE_ADMIN }
+      - { path: ^/dashboard, roles: [ 'ROLE_USER', 'ROLE_ADMIN' ] }
 
 when@test:
     security:
